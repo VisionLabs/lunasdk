@@ -1,54 +1,70 @@
 [build-system]
-requires = ["poetry"]
-build-backend = "poetry.masonry.api"
+requires = ["poetry-core>=2"]
+build-backend = "poetry.core.masonry.api"
 
-[tool]
+[project]
+name = "lunavl"
+version = "2.17.7"
+description = "Python interface for the platform"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.3.0",
+    "requests",
+    "Pillow; sys_platform == 'win32' or sys_platform == 'darwin'",
+    "pillow-simd; sys_platform != 'win32' and sys_platform != 'darwin'",
+    "FaceEngine>=5.30.3.0",
+]
+
+[project.urls]
+Repository = "https://github.com/VisionLabs/lunasdk"
+
+[dependency-groups]
+linters = [
+    "autoflake",
+    "black",
+    "isort",
+    "flake8>=3.7.9,<4",
+    "mypy",
+    "ruff",
+]
+dev = [
+    "types-requests>=2.28.11.15,<3",
+    "sphinx>=2.0.0",
+    "pytest>=4.4",
+    "pytest-subtests",
+    "sphinx-autodoc-typehints",
+    "pre-commit>=2.19,<3",
+    "jsonschema>=3.2.0,<4",
+    "torch>=2.7.1",
+    "onnxruntime-gpu>=1.22.0",
+    "tensorflow-cpu",
+    "types-tensorflow",
+]
+
+[tool.uv]
+default-groups = ["dev", "linters"]
+
+[[tool.uv.index]]
+name = "vlabspypi_cache"
+url = "http://pypi.vlabs/root/pypi/+simple"
+default = true
+
+[[tool.uv.index]]
+name = "vlabspypi"
+url = "http://pypi.vlabs/root/public/+simple"
+explicit = true
+
+[tool.uv.sources]
+faceengine = { index = "vlabspypi" }
+
+[tool.poetry]
+packages = [{ include = "lunavl" }]
+
 [tool.isort]
 profile = "black"
 combine_as_imports = true
 multi_line_output = 3
 line_length = 120
-
-[tool.poetry]
-name = "lunavl"
-version = "2.17.7"
-description = "Python interface for the platform"
-authors = [ ]
-repository = "https://github.com/VisionLabs/lunasdk"
-[[tool.poetry.source]]
-name = "vlabspypi"
-url = "http://pypi.vlabs/root/public/+simple"
-priority = "supplemental"
-
-[tool.poetry.dependencies]
-python = ">=3.11"
-numpy = ">=2.3.0"
-requests = "*"
-Pillow = {version = "*", markers = "sys_platform == 'win32' or sys_platform == 'darwin'"}
-pillow-simd = {version = "*", markers = "sys_platform != 'win32' and sys_platform != 'darwin'"}
-FaceEngine = ">=5.30.3.0"
-
-[tool.poetry.group.linters.dependencies]
-autoflake = "*"
-black = "*"
-isort = "*"
-flake8 = "^3.7.9"
-mypy = "*"
-ruff = "*"
-
-[tool.poetry.group.dev.dependencies]
-types-requests = "^2.28.11.15"
-sphinx = ">=2.0.0"
-pytest = ">=4.4"
-pytest-subtests = "*"
-sphinx-autodoc-typehints = "*"
-pre-commit = "^2.19"
-jsonschema = "^3.2.0"
-torch = ">=2.7.1"
-onnxruntime-gpu = ">=1.22.0"
-tensorflow-cpu = "*"
-types-tensorflow = "*"
-
 
 [tool.black]
 line-length = 120

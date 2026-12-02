@@ -1,4 +1,8 @@
 variables:
+  PYTHON_PACKAGE_MANAGER: uv
+  UV_PYTHON: python3.12
+  UV_PYTHON_DOWNLOADS: never
+  UV_PROJECT_ENVIRONMENT: ${CI_PROJECT_DIR}.uv-venv
 # ------------------ GLOBAL VARS ------------------
   GIT_SUBMODULE_STRATEGY: recursive
 # ------------------ ROOT DIRS ------------------
@@ -19,7 +23,7 @@ include:
     ref: python312
     file:
       - '/.python-builder-image.yml'
-      - '/.formatters.yml'
+      - '/.uv.yml'
       - '/.download_fsdk.yml'
       - '/.additions.yml'
       - template.gitlab-ci.yml
@@ -43,8 +47,7 @@ stages:
 
 .use_cpusdk: &use_cpusdk
   sed -i 's/name = "lunavl"/name = "lunavlcpu"/' pyproject.toml;
-  sed -i 's/FaceEngine =/FaceEngineCPU =/' pyproject.toml;
-  echo $'\n[[tool.poetry.packages]] \ninclude = "lunavl"' >> pyproject.toml;
+  sed -i -e 's/"FaceEngine>=/"FaceEngineCPU>=/' -e 's/^faceengine =/faceenginecpu =/' pyproject.toml;
 
 .run_unittests: &run_unittests
   python -m pytest;
@@ -73,15 +76,14 @@ linters:
   stage: build
   tags: [ 'luna-bench' ]
   script:
-    - poetry env use python3.12
-    - !reference [.prepare_poetry]
+    - !reference [.prepare_uv]
     # one job for all linters: lunavl dependencies are heavy, install them once
     - failed=0
-    - poetry run autoflake . --check --quiet || failed=1
-    - poetry run black . --check || failed=1
-    - poetry run isort . --check || failed=1
-    - poetry run ruff check || failed=1
-    - poetry run mypy ${CI_PROJECT_DIR}/lunavl/ || failed=1
+    - uv run --no-sync autoflake . --check --quiet || failed=1
+    - uv run --no-sync black . --check || failed=1
+    - uv run --no-sync isort . --check || failed=1
+    - uv run --no-sync ruff check || failed=1
+    - uv run --no-sync mypy ${CI_PROJECT_DIR}/lunavl/ || failed=1
     - exit $((failed))
   allow_failure: true
 
@@ -91,9 +93,8 @@ test:unittests:
   script:
     - !reference [.extract_luna_sdk_tag]
     - !reference [.download_plans]
-    - poetry env use python3.12
-    - !reference [.prepare_poetry]
-    - source $(poetry env info -p)/bin/activate
+    - !reference [.prepare_uv]
+    - source "$UV_PROJECT_ENVIRONMENT/bin/activate"
     - *run_unittests
 
 autorelease-ci:
@@ -101,6 +102,8 @@ autorelease-ci:
 
 autotag:
   extends: .autotag
+  before_script:
+    - !reference [.prepare_uv_cli]
 
 generate_release:
   stage: changelog
@@ -108,9 +111,8 @@ generate_release:
   tags: ['k8s-python']
   image: ${BUILDER_IMAGE}
   script:
-    - !reference [.prepare_poetry]
-    - poetry install --no-cache --only changelog
-    - poetry run python scripts/generate_release.py
+    - !reference [.prepare_uv_cli]
+    - uv run --locked python scripts/generate_release.py
   rules:
     - if: $CI_PIPELINE_SOURCE == "web"
       when: never
