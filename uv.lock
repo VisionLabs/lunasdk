@@ -445,15 +445,15 @@ wheels = [
 
 [[package]]
 name = "faceengine"
-version = "5.41.0.0"
+version = "5.42.0.0"
 source = { registry = "http://pypi.vlabs/root/public/+simple" }
 wheels = [
-    { url = "http://pypi.vlabs/root/public/+f/35b/c53ddcb689266/faceengine-5.41.0.0-cp312-cp312-linux_x86_64.whl", hash = "sha256:35bc53ddcb6892666c44cfb388f280ca5819d1a5d7a71cb158bab833a14049ec" },
-    { url = "http://pypi.vlabs/root/public/+f/80d/ce3e681976109/faceengine-5.41.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:80dce3e681976109a5034987231410ac30bb477be26ce3425b8e046931b03253" },
-    { url = "http://pypi.vlabs/root/public/+f/732/e493984fb98e5/faceengine-5.41.0.0-cp313-cp313-linux_x86_64.whl", hash = "sha256:732e493984fb98e5bf337a2df867295831e890849f04d8174ac09f928f2261f8" },
-    { url = "http://pypi.vlabs/root/public/+f/f5e/0e4be02d4e205/faceengine-5.41.0.0-cp313-cp313-win_amd64.whl", hash = "sha256:f5e0e4be02d4e205cebc58aab1accc92c3656d50120a5e8da4c4f1568e10908c" },
-    { url = "http://pypi.vlabs/root/public/+f/289/62ab612222f12/faceengine-5.41.0.0-cp314-cp314-linux_x86_64.whl", hash = "sha256:28962ab612222f1284c6befbd818709cbc3d5f38ba5242052e22a46a4fc20cc5" },
-    { url = "http://pypi.vlabs/root/public/+f/8b0/b041a05a1618c/faceengine-5.41.0.0-cp314-cp314-win_amd64.whl", hash = "sha256:8b0b041a05a1618ca6ca8f4626ccd8051101cbab43e9c36ef22e956014cde55b" },
+    { url = "http://pypi.vlabs/root/public/+f/e2e/cda78b156e63e/faceengine-5.42.0.0-cp312-cp312-linux_x86_64.whl", hash = "sha256:e2ecda78b156e63e57240081c79573d5feb23a1586db1e98ccb194a2c37b79f7" },
+    { url = "http://pypi.vlabs/root/public/+f/31f/3109abe9ee64a/faceengine-5.42.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:31f3109abe9ee64a493fa7c7ade3c2c5d0862737a942bcb14eba9bb0e0ecf290" },
+    { url = "http://pypi.vlabs/root/public/+f/403/12a278b0eac60/faceengine-5.42.0.0-cp313-cp313-linux_x86_64.whl", hash = "sha256:40312a278b0eac6018541cca1347661a6842cda2162936a85ea3b2f6d63a4e2d" },
+    { url = "http://pypi.vlabs/root/public/+f/215/fed01710e4d6b/faceengine-5.42.0.0-cp313-cp313-win_amd64.whl", hash = "sha256:215fed01710e4d6b798c78d50bfb3b9f3553f7e5899e5a327488d50c540a3a80" },
+    { url = "http://pypi.vlabs/root/public/+f/30c/4edd288226315/faceengine-5.42.0.0-cp314-cp314-linux_x86_64.whl", hash = "sha256:30c4edd288226315e391ef2dc9f8dc4c69a61d31960af2effef92850ad28af06" },
+    { url = "http://pypi.vlabs/root/public/+f/937/1c8357a681616/faceengine-5.42.0.0-cp314-cp314-win_amd64.whl", hash = "sha256:9371c8357a6816160f61e26cad21ab38eecfcb2c339178f4c62d93008218c735" },
 ]
 
 [[package]]
@@ -867,7 +867,7 @@ linters = [
 
 [package.metadata]
 requires-dist = [
-    { name = "faceengine", specifier = ">=5.30.3.0", index = "http://pypi.vlabs/root/public/+simple" },
+    { name = "faceengine", specifier = ">=5.42", index = "http://pypi.vlabs/root/public/+simple" },
     { name = "numpy", specifier = ">=2.3.0" },
     { name = "pillow", marker = "sys_platform == 'darwin' or sys_platform == 'win32'" },
     { name = "pillow-simd", marker = "sys_platform != 'darwin' and sys_platform != 'win32'" },
