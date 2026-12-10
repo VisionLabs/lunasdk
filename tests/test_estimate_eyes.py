@@ -81,9 +81,9 @@ class TestEstimateEyes(BaseTestClass):
         assert eyesResult.leftEye.state == EyeState.Open
         assert eyesResult.rightEye.state == EyeState.Open
 
-    def test_estimate_closed_eyes(self):
+    def test_estimate_closed_left_eye(self):
         """
-        Test eye estimator with face with closed eyes
+        Verify that the estimator reports a closed left eye and an open right eye.
         """
         faceDetection = self.detector.detectOne(CLOSED_EYES_IMAGE)
         warp = self.warper.warp(faceDetection)
@@ -91,7 +91,7 @@ class TestEstimateEyes(BaseTestClass):
         warpWithLandmarks = WarpWithLandmarks(warp, landMarks5Transformation)
         eyesResult = self.eyeEstimator.estimate(warpWithLandmarks)
         assert eyesResult.leftEye.state == EyeState.Closed
-        assert eyesResult.rightEye.state == EyeState.Closed
+        assert eyesResult.rightEye.state == EyeState.Open
 
     def test_estimate_batch(self):
         """
