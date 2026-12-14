@@ -213,6 +213,15 @@ class VLImage:
             coreImage = self._coreImageFromNumpyArray(
                 ndarray=body, inputColorFormat=ColorFormat.load(mode), colorFormat=colorFormat or ColorFormat.R8G8B8
             )
+        elif isinstance(body, PilImage) and hasattr(CoreImage, "loadPil"):
+            imageFormat = colorFormat or ColorFormat.R8G8B8
+            loadFormat = ColorFormat.R8G8B8 if imageFormat == ColorFormat.R8 else imageFormat
+            coreImage = CoreImage()
+            assertError(coreImage.loadPil(body, loadFormat.coreFormat))
+            if loadFormat != imageFormat:
+                # Preserve the SDK's rounding for conversion to R8.
+                error, coreImage = coreImage.convert(imageFormat.coreFormat)
+                assertError(error)
         elif isinstance(body, PilImage):
             # prevent palette-mode colorful images conversion to grayscale image by converting it
             # with considering palette info
