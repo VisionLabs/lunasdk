@@ -445,15 +445,15 @@ wheels = [
 
 [[package]]
 name = "faceengine"
-version = "5.42.0.0"
+version = "5.42.0.1"
 source = { registry = "http://pypi.vlabs/root/public/+simple" }
 wheels = [
-    { url = "http://pypi.vlabs/root/public/+f/e2e/cda78b156e63e/faceengine-5.42.0.0-cp312-cp312-linux_x86_64.whl", hash = "sha256:e2ecda78b156e63e57240081c79573d5feb23a1586db1e98ccb194a2c37b79f7" },
-    { url = "http://pypi.vlabs/root/public/+f/31f/3109abe9ee64a/faceengine-5.42.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:31f3109abe9ee64a493fa7c7ade3c2c5d0862737a942bcb14eba9bb0e0ecf290" },
-    { url = "http://pypi.vlabs/root/public/+f/403/12a278b0eac60/faceengine-5.42.0.0-cp313-cp313-linux_x86_64.whl", hash = "sha256:40312a278b0eac6018541cca1347661a6842cda2162936a85ea3b2f6d63a4e2d" },
-    { url = "http://pypi.vlabs/root/public/+f/215/fed01710e4d6b/faceengine-5.42.0.0-cp313-cp313-win_amd64.whl", hash = "sha256:215fed01710e4d6b798c78d50bfb3b9f3553f7e5899e5a327488d50c540a3a80" },
-    { url = "http://pypi.vlabs/root/public/+f/30c/4edd288226315/faceengine-5.42.0.0-cp314-cp314-linux_x86_64.whl", hash = "sha256:30c4edd288226315e391ef2dc9f8dc4c69a61d31960af2effef92850ad28af06" },
-    { url = "http://pypi.vlabs/root/public/+f/937/1c8357a681616/faceengine-5.42.0.0-cp314-cp314-win_amd64.whl", hash = "sha256:9371c8357a6816160f61e26cad21ab38eecfcb2c339178f4c62d93008218c735" },
+    { url = "http://pypi.vlabs/root/public/+f/fbd/23928bafe1e4a/faceengine-5.42.0.1-cp312-cp312-linux_x86_64.whl", hash = "sha256:fbd23928bafe1e4a1d7b045d82ee1307f7f4d5b70e027af847f8aa2aae2c7030" },
+    { url = "http://pypi.vlabs/root/public/+f/4ac/6c4b674cb0ed6/faceengine-5.42.0.1-cp312-cp312-win_amd64.whl", hash = "sha256:4ac6c4b674cb0ed6e409c3474174a7796d12a01d2f574e4c2c5b2f6fb0d81907" },
+    { url = "http://pypi.vlabs/root/public/+f/e2d/ae538d6b1c671/faceengine-5.42.0.1-cp313-cp313-linux_x86_64.whl", hash = "sha256:e2dae538d6b1c6713fee5549a93c4fb8f0d5c6f3a4522c3782a5af84d4d537c1" },
+    { url = "http://pypi.vlabs/root/public/+f/eda/39b00667dc035/faceengine-5.42.0.1-cp313-cp313-win_amd64.whl", hash = "sha256:eda39b00667dc035a9192552e028cc120fbb1563169527827bff62701bf5c5a8" },
+    { url = "http://pypi.vlabs/root/public/+f/457/3e2503fc3eb76/faceengine-5.42.0.1-cp314-cp314-linux_x86_64.whl", hash = "sha256:4573e2503fc3eb76b13bdbf3557b6a57a9d6726a9a596166855539b2d2dfeb2c" },
+    { url = "http://pypi.vlabs/root/public/+f/903/e6fec4a83fcea/faceengine-5.42.0.1-cp314-cp314-win_amd64.whl", hash = "sha256:903e6fec4a83fcea3f4df997eee7f0097e853d58dedaff6a1ffea92a6dc3af21" },
 ]
 
 [[package]]
@@ -830,7 +830,7 @@ wheels = [
 
 [[package]]
 name = "lunavl"
-version = "2.17.7"
+version = "2.18.0"
 source = { editable = "." }
 default-groups = ["dev", "linters"]
 dependencies = [
