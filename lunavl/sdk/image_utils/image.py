@@ -215,11 +215,12 @@ class VLImage:
             )
         elif isinstance(body, PilImage) and hasattr(CoreImage, "loadPil"):
             imageFormat = colorFormat or ColorFormat.R8G8B8
+            # loadPil applies Pillow's grayscale rounding for R8.
+            # Load RGB first to keep LunaVL's existing SDK rounding below.
             loadFormat = ColorFormat.R8G8B8 if imageFormat == ColorFormat.R8 else imageFormat
             coreImage = CoreImage()
             assertError(coreImage.loadPil(body, loadFormat.coreFormat))
             if loadFormat != imageFormat:
-                # Preserve the SDK's rounding for conversion to R8.
                 error, coreImage = coreImage.convert(imageFormat.coreFormat)
                 assertError(error)
         elif isinstance(body, PilImage):
