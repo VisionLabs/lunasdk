@@ -601,7 +601,7 @@ class TrackingResult:
     def asDict(self) -> dict:
         return {
             "human_tracks": [ht.asDict() for ht in self.humanTracks],
-            "end_tracks": self.startTracks,
+            "end_tracks": self.endTracks,
             "start_tracks": self.startTracks,
         }
 

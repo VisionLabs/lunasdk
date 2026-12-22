@@ -187,6 +187,29 @@ def test_body_track_detection_same_as_constructor():
     assertBoundingBoxIsCopy(detection, data, track)
 
 
+def test_tracking_result_as_dict_start_end_tracks():
+    """asDict maps end_tracks to endTracks and start_tracks to startTracks"""
+
+    class TrackId:
+        def __init__(self, trackId: int):
+            self.trackId = trackId
+
+    class CoreResult:
+        humanTracks: list = []
+        trackStart = [TrackId(1), TrackId(2)]
+        trackEnd = [TrackId(3)]
+
+    result = TrackingResult(CoreResult())
+
+    assert result.startTracks == [1, 2]
+    assert result.endTracks == [3]
+    assert result.asDict() == {
+        "human_tracks": [],
+        "end_tracks": [3],
+        "start_tracks": [1, 2],
+    }
+
+
 def test_tracking_result_start_end_tracks_cached():
     """startTracks / endTracks are built once per TrackingResult (the per-frame core result is immutable)."""
     reads = Counter()

@@ -169,7 +169,11 @@ def test_close_stream(detectFace, detectBody):
         assert res1 == []
         res = te1.closeStream(streamId1)
         assert len(res[0].humanTracks) > 0
-        assert [frameRes.asDict() for frameRes in res] == [frameRes.asDict() for frameRes in res2]
+        # closing the stream ends the track, so `end_tracks` legitimately differs from the still-active
+        # track in res2; compare only the track content
+        assert [frameRes.asDict()["human_tracks"] for frameRes in res] == [
+            frameRes.asDict()["human_tracks"] for frameRes in res2
+        ]
     else:
         assert te1.closeStream(streamId1) == []
         assert [frameRes.asDict() for frameRes in res1] == [frameRes.asDict() for frameRes in res2]
