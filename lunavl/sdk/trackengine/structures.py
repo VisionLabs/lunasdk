@@ -9,6 +9,7 @@ from FaceEngine.TrackEngine import (
     PyTrackingResult,
 )
 
+from lunavl.sdk.base import BoundingBox
 from lunavl.sdk.detectors.bodydetector import BodyDetection
 from lunavl.sdk.detectors.facedetector import FaceDetection, Landmarks5
 from lunavl.sdk.image_utils.geometry import Rect
@@ -393,6 +394,59 @@ class _UnsetValue:
 _UNSET = _UnsetValue()
 
 
+def _buildFaceDetectionFromTrackResult(coreFace: Face, image: VLImage, landmarks5: Landmarks5 | None) -> FaceDetection:
+    """
+    Build a face detection from a tracker result on the human tracking hot path.
+
+    The result is the same as ``FaceDetection(coreFace, image)`` with a single Python call (the ``__init__`` chain is
+    inlined): the bounding box is ``coreFace.detection``, a copy owned by the core face, not the tracker detection; the
+    landmarks optionals are not re-read through pybind11 - the caller passes the ``landmarks5`` it set, ``landmarks68``
+    is never set on a freshly built core face (both are pinned by ``tests/test_track_structures.py``, as is that both
+    paths fill the same slots).
+
+    Args:
+        coreFace: core face built from the tracker detection
+        image: original image
+        landmarks5: landmarks5 set to ``coreFace.landmarks5_opt``, if any
+
+    Returns:
+        face detection
+    """
+    detection = object.__new__(FaceDetection)
+    detection._coreEstimation = coreFace
+    boundingBox = object.__new__(BoundingBox)
+    boundingBox._coreEstimation = coreFace.detection
+    detection.boundingBox = boundingBox
+    detection._image = image
+    detection.landmarks5 = landmarks5
+    detection.landmarks68 = None
+    return detection
+
+
+def _buildBodyDetectionFromTrackResult(coreBody: Human, image: VLImage) -> BodyDetection:
+    """
+    Build a body detection from a tracker result on the human tracking hot path.
+
+    The result is the same as ``BodyDetection(coreBody, image)`` with a single Python call (the ``__init__`` chain is
+    inlined): the bounding box is ``coreBody.detection``, a copy owned by the core body, not the tracker detection.
+    ``tests/test_track_structures.py`` checks that both paths fill the same slots.
+
+    Args:
+        coreBody: core body (Human) built from the tracker detection
+        image: original image
+
+    Returns:
+        body detection
+    """
+    detection = object.__new__(BodyDetection)
+    detection._coreEstimation = coreBody
+    boundingBox = object.__new__(BoundingBox)
+    boundingBox._coreEstimation = coreBody.detection
+    detection.boundingBox = boundingBox
+    detection._image = image
+    return detection
+
+
 class FaceTrack(BaseTrackObject[FaceTrackData, FaceDetection]):
     """
     Containers for face track detection
@@ -428,7 +482,7 @@ class FaceTrack(BaseTrackObject[FaceTrackData, FaceDetection]):
                 landmarks5 = Landmarks5(coreLandmarks)
             else:
                 landmarks5 = None
-            face = FaceDetection._fromTrackResult(coreFace, self.image, landmarks5)
+            face = _buildFaceDetectionFromTrackResult(coreFace, self.image, landmarks5)
             self._detection = face
             return face
         if detection is _NO_DETECTION:
@@ -464,7 +518,7 @@ class BodyTrack(BaseTrackObject[BodyTrackData, BodyDetection]):
             coreBody = Human()
             coreBody.img = self.image.coreImage
             coreBody.detection = coreEstimation.detection
-            body = BodyDetection._fromTrackResult(coreBody, self.image)
+            body = _buildBodyDetectionFromTrackResult(coreBody, self.image)
             self._detection = body
             return body
         if detection is _NO_DETECTION:
@@ -495,27 +549,27 @@ class HumanTrack:
     def face(self) -> FaceTrack | None:
         """Face detection"""
         face = self._face
-        if isinstance(face, _UnsetValue):
+        if face is _UNSET:
             if not self.coreEstimation.faceOpt.isValid():
                 face = None
             else:
                 coreFace = self.coreEstimation.faceOpt.value()
                 face = FaceTrack(coreFace, self.image) if coreFace else None
             self._face = face
-        return face
+        return face  # type: ignore[return-value]
 
     @property
     def body(self) -> BodyTrack | None:
         """Body detection"""
         body = self._body
-        if isinstance(body, _UnsetValue):
+        if body is _UNSET:
             if not self.coreEstimation.bodyOpt.isValid():
                 body = None
             else:
                 coreBody = self.coreEstimation.bodyOpt.value()
                 body = BodyTrack(coreBody, self.image) if coreBody else None
             self._body = body
-        return body
+        return body  # type: ignore[return-value]
 
     @property
     def trackId(self) -> int:
