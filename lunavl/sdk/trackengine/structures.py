@@ -538,14 +538,22 @@ class TrackingResult:
     Tracking result by a frame
 
     Attributes:
-        _humanTracks: cached property
-        coreResult: core tracks
+        coreResult: core per-frame tracking result (immutable)
+        _humanTracks: cached list of HumanTrack wrappers
+        _image: cached VLImage wrapper of the frame
+        _startTracks: cached list of started track ids
+        _endTracks: cached list of ended track ids
+
+    The wrappers and id lists are built once from the immutable per-frame core result instead of
+    re-running the pybind11 round-trips on every access.
     """
 
     def __init__(self, coreResult: PyTrackingResult):
         self.coreResult = coreResult
         self._humanTracks: list[HumanTrack] | None = None
         self._image: VLImage | None = None
+        self._startTracks: list[int] | None = None
+        self._endTracks: list[int] | None = None
 
     @property
     def image(self) -> VLImage:
@@ -577,14 +585,18 @@ class TrackingResult:
         return self._humanTracks
 
     @property
-    def startTracks(self):
-        """Get a started trak id list"""
-        return [data.trackId for data in self.coreResult.trackStart]
+    def startTracks(self) -> list[int]:
+        """Get a started track id list (cached: the per-frame core result is immutable)."""
+        if self._startTracks is None:
+            self._startTracks = [data.trackId for data in self.coreResult.trackStart]
+        return self._startTracks
 
     @property
-    def endTracks(self):
-        """Get a ended trak id list"""
-        return [data.trackId for data in self.coreResult.trackEnd]
+    def endTracks(self) -> list[int]:
+        """Get an ended track id list (cached: the per-frame core result is immutable)."""
+        if self._endTracks is None:
+            self._endTracks = [data.trackId for data in self.coreResult.trackEnd]
+        return self._endTracks
 
     def asDict(self) -> dict:
         return {
