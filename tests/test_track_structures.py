@@ -161,7 +161,7 @@ def test_face_track_detection_same_as_constructor(points):
 
     assert type(detection) is FaceDetection
     assert detection.image is IMAGE
-    # a freshly built core face has no landmarks68, so `_fromTrackResult` does not read the optional
+    # a freshly built core face has no landmarks68, so the hot-path builder does not read the optional
     assert not detection.coreEstimation.landmarks68_opt.isValid()
     assert detection.landmarks68 is None
     assert (detection.landmarks5 is None) == (expected.landmarks5 is None)
