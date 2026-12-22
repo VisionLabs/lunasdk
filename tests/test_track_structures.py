@@ -1,6 +1,7 @@
 """Track structures built from synthetic tracker results (no FaceEngine data needed)."""
 
 from collections import Counter
+from types import SimpleNamespace
 
 import numpy
 import pytest
@@ -10,7 +11,7 @@ from FaceEngine.TrackEngine import BodyTrackData, FaceTrackData
 from lunavl.sdk.detectors.bodydetector import BodyDetection
 from lunavl.sdk.detectors.facedetector import FaceDetection
 from lunavl.sdk.image_utils.image import VLImage
-from lunavl.sdk.trackengine.structures import BodyTrack, FaceTrack
+from lunavl.sdk.trackengine.structures import BodyTrack, FaceTrack, TrackingResult
 
 IMAGE = VLImage(numpy.zeros((480, 640, 3), dtype=numpy.uint8))
 
@@ -184,3 +185,28 @@ def test_body_track_detection_same_as_constructor():
     assert detection.boundingBox.coreEstimation is expected.boundingBox.coreEstimation
     assert detection.asDict() == expected.asDict()
     assertBoundingBoxIsCopy(detection, data, track)
+
+
+def test_tracking_result_start_end_tracks_cached():
+    """startTracks / endTracks are built once per TrackingResult (the per-frame core result is immutable)."""
+    reads = Counter()
+
+    class CoreResult:
+        @property
+        def trackStart(self):
+            reads["trackStart"] += 1
+            return [SimpleNamespace(trackId=3)]
+
+        @property
+        def trackEnd(self):
+            reads["trackEnd"] += 1
+            return [SimpleNamespace(trackId=1), SimpleNamespace(trackId=2)]
+
+    result = TrackingResult(CoreResult())  # type: ignore[arg-type]
+
+    assert result.startTracks == [3]
+    assert result.startTracks is result.startTracks
+    assert result.endTracks == [1, 2]
+    assert result.endTracks is result.endTracks
+    assert reads["trackStart"] == 1
+    assert reads["trackEnd"] == 1
